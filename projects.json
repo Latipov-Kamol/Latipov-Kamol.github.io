@@ -44,6 +44,29 @@
     }
   },
   {
+    "kind": "MATH EDUCATION",
+    "title": "Math Mistake Coach",
+    "text": "A practice tool for students and math teachers: when an answer is wrong, it matches it against a catalog of known misconceptions, explains the likely mistake and shows a worked solution. Teachers can print seeded worksheets with an answer key or share one link so the whole class gets the same tasks.",
+    "stat": "Topics **4** · Misconception types **19** · Tests passed **411**",
+    "tags": ["JavaScript", "KaTeX", "Elo rating"],
+    "code": "https://github.com/Latipov-Kamol/Latipov-Kamol.github.io/tree/main/math-helper",
+    "demo": "math-helper/",
+    "i18n": {
+      "ru": {
+        "kind": "МАТЕМАТИЧЕСКОЕ ОБРАЗОВАНИЕ",
+        "title": "Math Mistake Coach",
+        "text": "Тренажёр для учеников и учителей математики: неверный ответ сверяется с каталогом известных ошибок, приложение объясняет вероятную ошибку и показывает решение по шагам. Учитель может распечатать варианты с ответами или отправить одну ссылку, чтобы у всего класса были одинаковые задачи.",
+        "stat": "Тем **4** · Типов ошибок **19** · Тестов пройдено **411**"
+      },
+      "uz": {
+        "kind": "MATEMATIKA TA’LIMI",
+        "title": "Math Mistake Coach",
+        "text": "O‘quvchilar va matematika o‘qituvchilari uchun mashq vositasi: noto‘g‘ri javob ma’lum xatolar katalogi bilan solishtiriladi, ehtimoliy xato tushuntiriladi va bosqichma-bosqich yechim ko‘rsatiladi. O‘qituvchi javoblari bilan varaq chop etishi yoki butun sinf bir xil misollarni olishi uchun bitta havola yuborishi mumkin.",
+        "stat": "Mavzular **4** · Xato turlari **19** · O‘tgan testlar **411**"
+      }
+    }
+  },
+  {
     "kind": "NLP",
     "title": "Sentiment Analysis with Transformers",
     "text": "In progress: classifying text reviews as positive or negative with modern language models.",

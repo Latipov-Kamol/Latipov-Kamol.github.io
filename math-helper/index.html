@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F4F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#26282B" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Math Mistake Coach: practice fractions, integers, linear equations and percentages. Wrong answers are diagnosed against a catalog of known misconceptions.">
+<title>Math Mistake Coach</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FF4F00'/%3E%3Cpath d='M8 16h16M16 8v16' stroke='%231C1D1F' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/print.css" media="print">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script type="module" src="js/ui.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i="a11y.skip">Skip to content</a>
+
+<header class="top no-print">
+  <div class="wrap top-in">
+    <a class="brand" href="./" aria-label="Math Mistake Coach">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></span>
+      <span class="brand-t"><b data-i="app.title">Math Mistake Coach</b><small data-i="app.tagline"></small></span>
+    </a>
+    <div class="lang" role="group" data-i-aria="lang.label" aria-label="Language">
+      <button type="button" data-lang="uz" aria-pressed="true" lang="uz" title="O‘zbekcha">UZ</button>
+      <button type="button" data-lang="ru" aria-pressed="false" lang="ru" title="Русский">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+  </div>
+  <nav class="wrap tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="tab-practice" aria-controls="view-practice" aria-selected="true" data-view="practice" data-i="nav.practice">Practice</button>
+    <button type="button" role="tab" id="tab-teacher" aria-controls="view-teacher" aria-selected="false" tabindex="-1" data-view="teacher" data-i="nav.teacher">Teacher</button>
+    <button type="button" role="tab" id="tab-progress" aria-controls="view-progress" aria-selected="false" tabindex="-1" data-view="progress" data-i="nav.progress">Progress</button>
+  </nav>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+  <!-- ===== practice ===== -->
+  <section id="view-practice" role="tabpanel" aria-labelledby="tab-practice" class="view">
+    <div id="set-banner" class="banner" hidden>
+      <p id="set-banner-text"></p>
+      <button type="button" class="btn sm" id="set-leave" data-i="set.leave">Leave the set</button>
+    </div>
+
+    <div id="pickers">
+      <fieldset class="picker">
+        <legend data-i="topic.label">Topic</legend>
+        <div class="topics" id="topic-list"></div>
+      </fieldset>
+      <fieldset class="picker">
+        <legend data-i="level.label">Level</legend>
+        <div class="seg" id="level-list"></div>
+        <p class="note" id="adaptive-note" data-i="adaptive.note"></p>
+      </fieldset>
+    </div>
+
+    <article class="card task" id="task-card" aria-labelledby="task-meta">
+      <p class="meta" id="task-meta"></p>
+      <p class="prompt-text" id="prompt-text"></p>
+      <div class="prompt-math" id="prompt-math"></div>
+
+      <form id="answer-form" class="answer" autocomplete="off" novalidate>
+        <label for="answer" data-i="answer.label">Your answer</label>
+        <div class="answer-row">
+          <input id="answer" name="answer" type="text" inputmode="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="answer-hint answer-error answer-preview">
+          <button type="submit" class="btn primary" id="check-btn" data-i="btn.check">Check</button>
+        </div>
+        <p class="hint" id="answer-hint" data-i="answer.hint"></p>
+        <p class="preview" id="answer-preview" aria-live="polite"></p>
+        <p class="error" id="answer-error" role="alert"></p>
+      </form>
+
+      <div class="kbd-bar">
+        <button type="button" class="link" id="kbd-toggle" aria-pressed="true"></button>
+      </div>
+      <div class="kbd" id="kbd" role="group" data-i-aria="kbd.label" aria-label="Math keyboard"></div>
+
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="skip-btn" data-i="btn.skip">Skip</button>
+        <button type="button" class="btn" id="similar-btn" data-i="btn.similar" hidden>Try a similar task</button>
+        <button type="button" class="btn primary" id="next-btn" data-i="btn.next" hidden>Next task</button>
+      </div>
+    </article>
+
+    <div class="stats" id="stats" aria-live="polite"></div>
+
+    <section class="card done" id="set-done" hidden aria-labelledby="set-done-title">
+      <h2 id="set-done-title" data-i="set.done">Set complete</h2>
+      <p id="set-done-score" class="big"></p>
+      <div id="set-done-mistakes"></div>
+      <div class="actions">
+        <button type="button" class="btn primary" data-copy="set" data-i="copy.btn">Copy results</button>
+        <button type="button" class="btn" id="set-restart" data-i="set.restart">Start the set again</button>
+      </div>
+      <p class="status" data-copy-status="set" aria-live="polite"></p>
+      <textarea class="copy-out" data-copy-out="set" readonly rows="6" hidden aria-label="Results"></textarea>
+    </section>
+  </section>
+
+  <!-- ===== teacher ===== -->
+  <section id="view-teacher" role="tabpanel" aria-labelledby="tab-teacher" class="view" hidden>
+    <div class="no-print">
+      <h2 data-i="teacher.title">Worksheet builder</h2>
+      <p class="lead" data-i="teacher.intro"></p>
+      <form id="ws-form" class="grid-form" novalidate>
+        <label><span data-i="topic.label">Topic</span><select id="ws-topic"></select></label>
+        <label><span data-i="level.label">Level</span><select id="ws-level"></select></label>
+        <label><span data-i="teacher.n">Number of tasks</span><input id="ws-n" type="number" min="1" max="40" value="10" inputmode="numeric"></label>
+        <label><span data-i="teacher.seed">Seed</span>
+          <span class="seed-row"><input id="ws-seed" type="text" maxlength="32" spellcheck="false" autocomplete="off"><button type="button" class="btn sm" id="ws-newseed" data-i="teacher.newseed">New seed</button></span>
+        </label>
+        <div class="actions full">
+          <button type="submit" class="btn primary" data-i="teacher.generate">Generate</button>
+          <button type="button" class="btn" id="ws-print" data-i="teacher.print">Print or save as PDF</button>
+        </div>
+      </form>
+      <div class="share">
+        <label for="ws-link" data-i="teacher.share">Copy share link</label>
+        <div class="answer-row">
+          <input id="ws-link" type="text" readonly>
+          <button type="button" class="btn" id="ws-copy" data-i="teacher.share">Copy share link</button>
+        </div>
+        <p class="hint" data-i="teacher.shareHint"></p>
+        <p class="status" id="ws-status" aria-live="polite"></p>
+      </div>
+      <h3 class="preview-h" data-i="teacher.preview">Preview</h3>
+    </div>
+    <div id="sheet" class="sheet"></div>
+  </section>
+
+  <!-- ===== progress ===== -->
+  <section id="view-progress" role="tabpanel" aria-labelledby="tab-progress" class="view" hidden>
+    <h2 data-i="progress.title">Your progress</h2>
+    <div class="table-wrap"><table class="progress" id="progress-table"></table></div>
+    <div class="actions">
+      <button type="button" class="btn primary" data-copy="all" data-i="copy.btn">Copy results</button>
+      <button type="button" class="btn" id="reset-btn" data-i="progress.reset">Reset progress</button>
+    </div>
+    <div class="confirm" id="reset-confirm" hidden>
+      <p data-i="progress.resetConfirm"></p>
+      <div class="actions">
+        <button type="button" class="btn danger" id="reset-yes" data-i="progress.reset">Reset progress</button>
+        <button type="button" class="btn" id="reset-no" data-i="btn.cancel">Cancel</button>
+      </div>
+    </div>
+    <p class="status" data-copy-status="all" aria-live="polite"></p>
+    <textarea class="copy-out" data-copy-out="all" readonly rows="8" hidden aria-label="Results"></textarea>
+  </section>
+</main>
+
+<footer class="foot no-print">
+  <div class="wrap">
+    <p><span data-i="privacy.text"></span> <span data-i="footer.offline"></span></p>
+  </div>
+</footer>
+</body>
+</html>

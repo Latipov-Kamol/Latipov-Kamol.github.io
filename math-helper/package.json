@@ -1,0 +1,9 @@
+{
+  "name": "math-mistake-coach",
+  "private": true,
+  "description": "Static web app that diagnoses math misconceptions. No dependencies, no build step.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run-tests.js"
+  }
+}

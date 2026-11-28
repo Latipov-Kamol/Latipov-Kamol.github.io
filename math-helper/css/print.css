@@ -1,0 +1,23 @@
+/* Print: only the worksheet. Page 1 holds the tasks, page 2 the answer key. */
+@page { size: A4; margin: 14mm 14mm 16mm; }
+
+:root, body { --bg: #fff; --ink: #000; --paper: #fff; --line: #999; --muted: #333; --acc: #000; }
+html, body { background: #fff !important; color: #000 !important; }
+body { font-size: 11pt; }
+
+.no-print, .top, .foot, .skip, #view-practice, #view-progress { display: none !important; }
+main { padding: 0 !important; max-width: none !important; }
+#view-teacher { display: block !important; }
+#view-teacher > .no-print { display: none !important; }
+
+.sheet { display: block; }
+.sheet-page { border: 0 !important; padding: 0 !important; background: #fff !important; break-after: page; page-break-after: always; }
+.sheet-page:last-child { break-after: auto; page-break-after: auto; }
+.ws-head { border-bottom: 1.5pt solid #000; }
+.ws-meta { color: #333; }
+.ws-fields { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 6mm; }
+.ws-tasks { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 10mm; }
+.ws-tasks li { border-bottom: 0.5pt solid #999; break-inside: avoid; page-break-inside: avoid; }
+.ws-ans { border: 0.75pt solid #000; min-height: 11mm; }
+.ws-key { columns: 3; }
+.ws-key li { border-bottom: 0.5pt solid #bbb; }
