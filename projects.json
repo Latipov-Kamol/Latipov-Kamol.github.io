@@ -82,12 +82,13 @@
   {
     "kind": "ENGLISH LEARNING",
     "title": "English Step by Step",
-    "text": "An English learning web app I built to help a friend; five of my friends have since benefited from it. I add new lessons with words, a reading text and exercises, mistakes are explained and come back for practice, and we go through the texts together.",
+    "text": "An English learning web app I built to help a friend; five of my friends have since benefited from it. I add new lessons with words, a reading text and exercises, mistakes are explained and come back for practice, and we go through the texts together. A logistic regression I trained on Duolingo’s public data orders the review queue; on unseen learners it is only modestly better than guessing the average (AUC 0.63).",
     "stat": "Lessons **4** · Words **80**",
     "tags": [
       "JavaScript",
-      "Spaced repetition",
-      "localStorage"
+      "Logistic regression",
+      "scikit-learn",
+      "Spaced repetition"
     ],
     "code": "https://github.com/Latipov-Kamol/english-for-friend",
     "demo": "english.html",
@@ -95,13 +96,13 @@
       "ru": {
         "kind": "ИЗУЧЕНИЕ АНГЛИЙСКОГО",
         "title": "English Step by Step",
-        "text": "Веб-приложение для изучения английского, которое я сделал, чтобы помочь другу; потом оно помогло уже пятерым моим друзьям. Я добавляю уроки со словами, текстом и упражнениями, ошибки объясняются и возвращаются на повторение, а тексты мы разбираем вместе.",
+        "text": "Веб-приложение для изучения английского, которое я сделал, чтобы помочь другу; потом оно помогло уже пятерым моим друзьям. Я добавляю уроки со словами, текстом и упражнениями, ошибки объясняются и возвращаются на повторение, а тексты мы разбираем вместе. Очередь повторения упорядочивает логистическая регрессия, которую я обучил на открытых данных Duolingo; на новых учениках она лишь немного лучше, чем брать среднее (AUC 0,63).",
         "stat": "Уроков **4** · Слов **80**"
       },
       "uz": {
         "kind": "INGLIZ TILINI O‘RGANISH",
         "title": "English Step by Step",
-        "text": "Do‘stimga yordam berish uchun yaratgan ingliz tili o‘rganish ilovam; keyinchalik u besh nafar do‘stimga foyda berdi. Men so‘zlar, matn va mashqlardan iborat darslar qo‘shaman, xatolar tushuntiriladi va takrorlashga qaytadi, matnlarni esa birga tahlil qilamiz.",
+        "text": "Do‘stimga yordam berish uchun yaratgan ingliz tili o‘rganish ilovam; keyinchalik u besh nafar do‘stimga foyda berdi. Men so‘zlar, matn va mashqlardan iborat darslar qo‘shaman, xatolar tushuntiriladi va takrorlashga qaytadi, matnlarni esa birga tahlil qilamiz. Takrorlash navbatini men Duolingo’ning ochiq ma’lumotlarida o‘qitgan logistik regressiya tartiblaydi; yangi o‘quvchilarda u o‘rtacha qiymatdan biroz yaxshiroq (AUC 0,63).",
         "stat": "Darslar **4** · So‘zlar **80**"
       }
     }
