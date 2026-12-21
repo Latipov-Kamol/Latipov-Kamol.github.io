@@ -4,7 +4,12 @@
     "title": "California Housing Price Prediction",
     "text": "Predicts median house prices from census features. Compared Linear Regression with Random Forest after EDA and feature scaling.",
     "stat": "Random Forest: R² **≈ 0.805** · RMSE **≈ 0.506**",
-    "tags": ["Python", "scikit-learn", "pandas", "seaborn"],
+    "tags": [
+      "Python",
+      "scikit-learn",
+      "pandas",
+      "seaborn"
+    ],
     "code": "https://github.com/Latipov-Kamol/California-Housing-Price-Prediction",
     "demo": "#demo-housing",
     "i18n": {
@@ -25,7 +30,11 @@
     "title": "Fashion-MNIST CNN Classifier",
     "text": "Convolutional neural network in PyTorch that recognizes 10 types of clothing, including inference on custom uploaded images.",
     "stat": "Test accuracy: **90.2%**",
-    "tags": ["PyTorch", "CNN", "Torchvision"],
+    "tags": [
+      "PyTorch",
+      "CNN",
+      "Torchvision"
+    ],
     "code": "https://github.com/Latipov-Kamol/Fashion-MNIST-CNN-Classifier",
     "demo": "#demo-fashion",
     "i18n": {
@@ -48,7 +57,11 @@
     "title": "Math Mistake Coach",
     "text": "A practice tool for students and math teachers: when an answer is wrong, it matches it against a catalog of known misconceptions, explains the likely mistake and shows a worked solution. Teachers can print seeded worksheets with an answer key or share one link so the whole class gets the same tasks.",
     "stat": "Topics **4** · Misconception types **19** · Tests passed **411**",
-    "tags": ["JavaScript", "KaTeX", "Elo rating"],
+    "tags": [
+      "JavaScript",
+      "KaTeX",
+      "Elo rating"
+    ],
     "code": "https://github.com/Latipov-Kamol/Latipov-Kamol.github.io/tree/main/math-helper",
     "demo": "math-helper/",
     "i18n": {
@@ -67,10 +80,40 @@
     }
   },
   {
+    "kind": "ENGLISH LEARNING",
+    "title": "English Step by Step",
+    "text": "An English learning web app I built to help a friend; five of my friends have since benefited from it. I add new lessons with words, a reading text and exercises, mistakes are explained and come back for practice, and we go through the texts together.",
+    "stat": "Lessons **4** · Words **80**",
+    "tags": [
+      "JavaScript",
+      "Spaced repetition",
+      "localStorage"
+    ],
+    "code": "https://github.com/Latipov-Kamol/english-for-friend",
+    "demo": "english.html",
+    "i18n": {
+      "ru": {
+        "kind": "ИЗУЧЕНИЕ АНГЛИЙСКОГО",
+        "title": "English Step by Step",
+        "text": "Веб-приложение для изучения английского, которое я сделал, чтобы помочь другу; потом оно помогло уже пятерым моим друзьям. Я добавляю уроки со словами, текстом и упражнениями, ошибки объясняются и возвращаются на повторение, а тексты мы разбираем вместе.",
+        "stat": "Уроков **4** · Слов **80**"
+      },
+      "uz": {
+        "kind": "INGLIZ TILINI O‘RGANISH",
+        "title": "English Step by Step",
+        "text": "Do‘stimga yordam berish uchun yaratgan ingliz tili o‘rganish ilovam; keyinchalik u besh nafar do‘stimga foyda berdi. Men so‘zlar, matn va mashqlardan iborat darslar qo‘shaman, xatolar tushuntiriladi va takrorlashga qaytadi, matnlarni esa birga tahlil qilamiz.",
+        "stat": "Darslar **4** · So‘zlar **80**"
+      }
+    }
+  },
+  {
     "kind": "NLP",
     "title": "Sentiment Analysis with Transformers",
     "text": "In progress: classifying text reviews as positive or negative with modern language models.",
-    "tags": ["Hugging Face", "Transformers"],
+    "tags": [
+      "Hugging Face",
+      "Transformers"
+    ],
     "soon": true,
     "i18n": {
       "ru": {
