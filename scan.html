@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Item Scanner — Kamol Latipov</title>
+<meta name="description" content="Take a photo and a neural network recognizes the item, right in the browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@400;600;800&family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#F4F4F2;--card:#fff;--ink:#141414;--mut:#5c5c58;--line:#d5d5d0;--acc:#D94300;--bar:#FF4F00}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--card:#1c1c1b;--ink:#f3f3f0;--mut:#a8a8a2;--line:#383836;--acc:#FF7A3D}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hubot Sans','Manrope',system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+a{color:var(--acc)}header a{color:var(--mut);text-decoration:none;padding:10px 0}
+.lang button{border:0;background:none;color:var(--mut);font:600 14px/1 inherit;font-family:inherit;padding:14px 9px;cursor:pointer}.lang [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+h1{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:18px 0 8px}p{margin:0 0 14px}.mut{color:var(--mut);font-size:14px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.b{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 12px;text-align:center;border:1.5px solid var(--ink);font-weight:600;cursor:pointer}
+.b.p{background:var(--ink);color:var(--bg)}.b:focus-within{outline:3px solid var(--bar);outline-offset:2px}.b input{position:absolute;opacity:0;width:1px;height:1px}
+#pic{display:block;width:100%;max-height:340px;object-fit:contain;background:var(--card);border:1.5px solid var(--line)}
+#res{background:var(--card);border:1.5px solid var(--line);padding:18px;margin-top:12px}
+h2{font-size:26px;line-height:1.2;margin:0 0 12px}h3{font-size:15px;margin:18px 0 4px}
+.r{display:grid;grid-template-columns:1fr 48px;gap:2px 10px;margin-bottom:8px;font-size:15px}.r span{text-align:right;font-variant-numeric:tabular-nums}.r i{grid-column:1/-1;height:6px;background:var(--line)}.r i b{display:block;height:100%;background:var(--bar)}
+.shops{display:flex;flex-wrap:wrap;gap:8px}.shops a{border:1.5px solid var(--line);padding:10px 14px;text-decoration:none;color:var(--ink);font-weight:600}
+[hidden]{display:none!important}
+</style></head><body><main>
+<header><a href="./" id="back"></a><div class="lang" id="lang"></div></header>
+<h1 id="ttl"></h1><p id="sub"></p>
+<div class="btns"><label class="b p"><span id="cam"></span><input id="f1" type="file" accept="image/*" capture="environment"></label>
+<label class="b"><span id="gal"></span><input id="f2" type="file" accept="image/*"></label></div>
+<p id="st" class="mut" role="status"></p>
+<canvas id="pic" hidden></canvas><section id="res" hidden aria-live="polite"></section>
+<p class="mut" id="acc" style="margin-top:18px"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.min.js"></script>
+<script>
+const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
+const UI={
+en:{back:'← Portfolio',ttl:'What is this?',sub:'Take a photo of one item. The model runs on your phone, and the photo is not uploaded.',cam:'Take a photo',gal:'Choose a photo',load:'Loading the model (about 17 MB)…',think:'Looking…',err:'The model could not be loaded. Check the internet connection and try again.',bad:'This photo could not be opened. Try another one.',unsure:'Not sure',tip:'Move closer, use a plain background and keep only one item in the photo. The model only knows these items: ',mat:'Usually made of',buy:'Search in shops',note:'The material is typical for this kind of item, not read from your photo. A photo cannot show the brand, authenticity or whether a material is halal: check the label or ask the seller.',acc:(a,n,b,k)=>`On test photos it had never seen, the model was right on ${a}% of ${n} everyday photos and ${b}% of ${k} photos of clothes and shoes on their own. Your photos may be harder.`},
+ru:{back:'← Портфолио',ttl:'Что это?',sub:'Сфотографируйте один предмет. Модель работает на вашем телефоне, фото никуда не отправляется.',cam:'Сфотографировать',gal:'Выбрать фото',load:'Загружаю модель (около 17 МБ)…',think:'Смотрю…',err:'Не удалось загрузить модель. Проверьте интернет и попробуйте ещё раз.',bad:'Не удалось открыть это фото. Попробуйте другое.',unsure:'Не уверена',tip:'Подойдите ближе, выберите простой фон и оставьте в кадре один предмет. Модель знает только эти предметы: ',mat:'Обычно делают из',buy:'Искать в магазинах',note:'Материал указан типичный для таких вещей, а не определён по фото. По фото нельзя узнать бренд, подлинность и халяльность материала: проверьте этикетку или спросите продавца.',acc:(a,n,b,k)=>`На тестовых фото, которых модель не видела, она права в ${a}% из ${n} обычных снимков и в ${b}% из ${k} снимков одежды и обуви отдельно от человека. На ваших фото может быть труднее.`},
+uz:{back:'← Portfolio',ttl:'Bu nima?',sub:'Bitta buyumni suratga oling. Model telefoningizda ishlaydi, surat hech qayerga yuborilmaydi.',cam:'Suratga olish',gal:'Surat tanlash',load:'Model yuklanmoqda (taxminan 17 MB)…',think:'Qaralmoqda…',err:'Modelni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.',bad:'Bu suratni ochib bo‘lmadi. Boshqasini tanlang.',unsure:'Aniq emas',tip:'Yaqinroq keling, oddiy fon tanlang va kadrda bitta buyum qoldiring. Model faqat shu buyumlarni biladi: ',mat:'Odatda nimadan qilinadi',buy:'Do‘konlardan qidirish',note:'Material shu turdagi buyumlar uchun odatiy, suratdan aniqlanmagan. Surat orqali brend, asllik yoki materialning halolligini bilib bo‘lmaydi: yorliqni tekshiring yoki sotuvchidan so‘rang.',acc:(a,n,b,k)=>`Model oldin ko‘rmagan ${n} ta oddiy suratning ${a}% ida va alohida turgan kiyim-poyabzalning ${k} ta suratidan ${b}% ida to‘g‘ri topdi. Sizning suratlaringizda qiyinroq bo‘lishi mumkin.`}};
+// class: [en, ru, uz, materials en, ru, uz]
+const I={
+'boots':['Boots','Ботинки','Botinka','leather or synthetic leather, rubber sole','кожа или искусственная кожа, резиновая подошва','charm yoki sun’iy charm, rezina taglik'],
+'bottle':['Bottle','Бутылка','Shisha idish','plastic, glass or steel','пластик, стекло или сталь','plastik, shisha yoki po‘lat'],
+'chair':['Chair','Стул','Stul','wood, metal, plastic, fabric','дерево, металл, пластик, ткань','yog‘och, metall, plastik, mato'],
+'coat':['Coat','Пальто','Palto','wool, polyester, cotton','шерсть, полиэстер, хлопок','jun, poliester, paxta'],
+'dress':['Dress','Платье','Ko‘ylak (ayollar)','cotton, viscose, polyester','хлопок, вискоза, полиэстер','paxta, viskoza, poliester'],
+'hat':['Hat or cap','Шапка или кепка','Bosh kiyim','cotton, wool, acrylic','хлопок, шерсть, акрил','paxta, jun, akril'],
+'headphones':['Headphones','Наушники','Quloqchin','plastic, metal, foam','пластик, металл, поролон','plastik, metall, porolon'],
+'jeans':['Jeans','Джинсы','Jinsi','cotton denim, sometimes with elastane','хлопковый деним, иногда с эластаном','paxtali denim, ba’zan elastan bilan'],
+'lamp':['Lamp','Лампа','Lampa','metal, plastic, glass, fabric','металл, пластик, стекло, ткань','metall, plastik, shisha, mato'],
+'laptop':['Laptop','Ноутбук','Noutbuk','aluminium or plastic, glass','алюминий или пластик, стекло','alyuminiy yoki plastik, shisha'],
+'monitor':['Monitor','Монитор','Monitor','plastic, metal, glass','пластик, металл, стекло','plastik, metall, shisha'],
+'mouse':['Computer mouse','Компьютерная мышь','Kompyuter sichqonchasi','plastic, rubber','пластик, резина','plastik, rezina'],
+'pen':['Pen','Ручка','Ruchka','plastic or metal, ink','пластик или металл, чернила','plastik yoki metall, siyoh'],
+'scarf':['Scarf','Шарф','Sharf','wool, cotton, acrylic, silk','шерсть, хлопок, акрил, шёлк','jun, paxta, akril, ipak'],
+'shirt':['Shirt','Рубашка','Ko‘ylak (erkaklar)','cotton, linen, polyester','хлопок, лён, полиэстер','paxta, zig‘ir, poliester'],
+'skirt':['Skirt','Юбка','Yubka','cotton, viscose, polyester','хлопок, вискоза, полиэстер','paxta, viskoza, poliester'],
+'smartphone':['Smartphone','Смартфон','Smartfon','glass, aluminium, plastic','стекло, алюминий, пластик','shisha, alyuminiy, plastik'],
+'sneakers':['Sneakers','Кроссовки','Krossovka','mesh fabric, leather or synthetic leather, foam and rubber sole','сетчатая ткань, кожа или искусственная кожа, подошва из пены и резины','to‘r mato, charm yoki sun’iy charm, ko‘pik va rezina taglik'],
+'suit':['Suit','Костюм','Kostyum','wool, polyester, viscose','шерсть, полиэстер, вискоза','jun, poliester, viskoza'],
+'t-shirt':['T-shirt','Футболка','Futbolka','cotton, sometimes with polyester','хлопок, иногда с полиэстером','paxta, ba’zan poliester bilan']};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const LI={en:0,ru:1,uz:2};let L='en',meta,ses,last,status='';
+try{L=localStorage.scanLang||L}catch(_){}
+if(!UI[L])L='en';
+function say(k){status=k;$('st').textContent=k?UI[L][k]:''}
+function ui(){const u=UI[L];document.documentElement.lang=L;for(const k of['back','ttl','sub','cam','gal'])$(k).textContent=u[k];say(status);
+ $('lang').innerHTML=Object.keys(UI).map(k=>`<button aria-pressed="${k===L}" data-l="${k}">${k.toUpperCase()}</button>`).join('');
+ if(meta)$('acc').textContent=u.acc(Math.round(meta.test_top1*100),meta.test_photos,Math.round(meta.flat_top1*100),meta.flat_photos);if(last)show()}
+$('lang').onclick=e=>{const l=e.target.dataset.l;if(!l)return;L=l;try{localStorage.scanLang=l}catch(_){}ui()};
+let ready;function load(){return ready=ready||(async()=>{ort.env.wasm.wasmPaths=ORT;ort.env.wasm.numThreads=1;
+ const r=await fetch('labels.json');if(!r.ok)throw 0;const m=await r.json();ses=await ort.InferenceSession.create('scanner.onnx',{executionProviders:['wasm']});meta=m;ui()})().catch(e=>{ready=null;throw e})}
+async function run(file){if(!file)return;last=null;$('res').hidden=true;let im;
+ try{im=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(_){say('bad');return}
+ const c=$('pic'),k=Math.min(1,900/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.hidden=false;
+ say('load');try{await load()}catch(e){console.error(e);say('err');return}
+ say('think');const S=meta.size,q=document.createElement('canvas');q.width=q.height=S;const g=q.getContext('2d',{willReadFrequently:true});
+ // same preparation as in training: the whole photo on a grey square
+ g.fillStyle=`rgb(${meta.pad})`;g.fillRect(0,0,S,S);const z=S/Math.max(c.width,c.height),w=c.width*z,h=c.height*z;g.imageSmoothingQuality='high';g.drawImage(c,(S-w)/2,(S-h)/2,w,h);
+ const d=g.getImageData(0,0,S,S).data,x=new Float32Array(3*S*S);for(let i=0;i<S*S;i++)for(let j=0;j<3;j++)x[j*S*S+i]=(d[i*4+j]/255-meta.mean[j])/meta.std[j];
+ const o=await ses.run({image:new ort.Tensor('float32',x,[1,3,S,S])});last=[...o.probs.data].map((p,i)=>[p,meta.classes[i]]).sort((a,b)=>b[0]-a[0]);say('');show()}
+function show(){const u=UI[L],n=LI[L],nm=k=>I[k][n],[p,k]=last[0],ok=p>=.45;
+ let h=`<h2>${esc(ok?nm(k):u.unsure)}</h2>`+last.slice(0,3).map(([p,k])=>`<div class="r">${esc(nm(k))}<span>${Math.round(p*100)}%</span><i><b style="width:${p*100}%"></b></i></div>`).join('');
+ if(ok){const q=encodeURIComponent(nm(k).replace(/ \(.*/,'')),e=encodeURIComponent(I[k][0]);
+ h+=`<h3>${u.mat}</h3><p>${esc(I[k][3+n])}</p><h3>${u.buy}</h3><div class="shops">`+[['Uzum','https://uzum.uz/ru/search?query='+q],['OLX','https://www.olx.uz/list/q-'+q+'/'],['AliExpress','https://www.aliexpress.com/wholesale?SearchText='+e],['Google','https://www.google.com/search?tbm=shop&q='+q]].map(([t,l])=>`<a href="${l}" target="_blank" rel="noopener">${t}</a>`).join('')+`</div><p class="mut" style="margin:14px 0 0">${u.note}</p>`}
+ else h+=`<p style="margin:14px 0 0">${u.tip}${esc(meta.classes.map(nm).join(', ').toLowerCase())}.</p>`;
+ $('res').innerHTML=h;$('res').hidden=false}
+for(const i of['f1','f2'])$(i).onchange=e=>{run(e.target.files[0]);e.target.value=''};
+ui();
+</script></body></html>

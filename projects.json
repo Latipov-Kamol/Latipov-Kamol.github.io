@@ -108,6 +108,34 @@
     }
   },
   {
+    "kind": "COMPUTER VISION",
+    "title": "Item Scanner",
+    "text": "Take a phone photo and the model names the item: 20 categories, from sneakers to laptops. I made it after my Fashion-MNIST model mistook sneakers for a bag on real photos. This one is a MobileNetV3 pretrained on ImageNet and fine-tuned on about 8,200 photos. The first version did poorly on clothes lying flat (55%), so I added such photos and trained again (95%). It runs in the browser, so the photo never leaves the phone. It still confuses coats with suits.",
+    "stat": "Test accuracy: **90.0%** · Top 3: **98.3%**",
+    "tags": [
+      "PyTorch",
+      "Transfer learning",
+      "MobileNetV3",
+      "ONNX"
+    ],
+    "code": "https://github.com/Latipov-Kamol/Latipov-Kamol.github.io/blob/main/scanner_train.ipynb",
+    "demo": "scan.html",
+    "i18n": {
+      "ru": {
+        "kind": "КОМПЬЮТЕРНОЕ ЗРЕНИЕ",
+        "title": "Сканер вещей",
+        "text": "Сфотографируйте предмет, и модель назовёт его: 20 категорий, от кроссовок до ноутбуков. Я сделал его после того, как моя модель на Fashion-MNIST приняла кроссовки на настоящем фото за сумку. Здесь MobileNetV3, предобученная на ImageNet и дообученная примерно на 8 200 фото. Первая версия плохо узнавала одежду, снятую отдельно от человека (55%), поэтому я добавил такие фото и обучил её ещё раз (95%). Она работает в браузере, поэтому фото не покидает телефон. Пальто и костюмы она пока путает.",
+        "stat": "Точность на тесте: **90.0%** · Топ-3: **98.3%**"
+      },
+      "uz": {
+        "kind": "KOMPYUTER KO‘RISHI",
+        "title": "Buyumlar skaneri",
+        "text": "Buyumni suratga oling, model uning nomini aytadi: krossovkadan noutbukkacha 20 ta toifa. Uni Fashion-MNIST modelim haqiqiy suratdagi krossovkani sumka deb topganidan keyin yaratdim. Bu ImageNet’da oldindan o‘qitilgan va 8 200 ga yaqin suratda qo‘shimcha o‘qitilgan MobileNetV3. Birinchi versiya alohida suratga olingan kiyimlarni yomon tanidi (55%), shuning uchun shunday suratlar qo‘shib, uni qayta o‘qitdim (95%). U brauzerda ishlaydi, shuning uchun surat telefondan chiqmaydi. Palto va kostyumni hali adashtiradi.",
+        "stat": "Test aniqligi: **90.0%** · Top-3: **98.3%**"
+      }
+    }
+  },
+  {
     "kind": "NLP",
     "title": "Sentiment Analysis with Transformers",
     "text": "In progress: classifying text reviews as positive or negative with modern language models.",

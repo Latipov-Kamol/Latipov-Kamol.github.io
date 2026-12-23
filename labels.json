@@ -1,0 +1,100 @@
+{
+ "classes": [
+  "boots",
+  "bottle",
+  "chair",
+  "coat",
+  "dress",
+  "hat",
+  "headphones",
+  "jeans",
+  "lamp",
+  "laptop",
+  "monitor",
+  "mouse",
+  "pen",
+  "scarf",
+  "shirt",
+  "skirt",
+  "smartphone",
+  "sneakers",
+  "suit",
+  "t-shirt"
+ ],
+ "size": 224,
+ "mean": [
+  0.485,
+  0.456,
+  0.406
+ ],
+ "std": [
+  0.229,
+  0.224,
+  0.225
+ ],
+ "pad": [
+  124,
+  116,
+  104
+ ],
+ "test_top1": 0.8995535714285714,
+ "test_top3": 0.9828869047619048,
+ "test_photos": 1344,
+ "flat_before": 0.5482456140350878,
+ "flat_top1": 0.9517543859649122,
+ "flat_top3": 0.9868421052631579,
+ "flat_photos": 228,
+ "train_photos": 6283,
+ "confused": [
+  [
+   15,
+   "coat",
+   "suit"
+  ],
+  [
+   7,
+   "monitor",
+   "laptop"
+  ],
+  [
+   6,
+   "shirt",
+   "t-shirt"
+  ],
+  [
+   6,
+   "shirt",
+   "suit"
+  ],
+  [
+   6,
+   "dress",
+   "t-shirt"
+  ],
+  [
+   6,
+   "boots",
+   "sneakers"
+  ],
+  [
+   5,
+   "t-shirt",
+   "dress"
+  ],
+  [
+   5,
+   "suit",
+   "coat"
+  ],
+  [
+   3,
+   "t-shirt",
+   "suit"
+  ],
+  [
+   3,
+   "skirt",
+   "dress"
+  ]
+ ]
+}
