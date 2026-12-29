@@ -68,11 +68,14 @@ const I={
 'suit':['Suit','Костюм','Kostyum','wool, polyester, viscose','шерсть, полиэстер, вискоза','jun, poliester, viskoza'],
 't-shirt':['T-shirt','Футболка','Futbolka','cotton, sometimes with polyester','хлопок, иногда с полиэстером','paxta, ba’zan poliester bilan']};
 const BR='Nike,Adidas,Puma,Reebok,New Balance,Converse,Vans,Asics,Skechers,Fila,Salomon,Under Armour,Jordan,Timberland,Ecco,Crocs,Umbro,Kappa,Columbia,The North Face,Lacoste,Tommy Hilfiger,Calvin Klein,Levi\'s,Lee,Wrangler,Zara,Bershka,Pull&Bear,Uniqlo,Mango,Guess,Gucci,Defacto,LC Waikiki,Koton,Colin\'s,Apple,Samsung,Xiaomi,Redmi,Poco,Huawei,Honor,Realme,Oppo,Vivo,OnePlus,Tecno,Infinix,Nokia,Motorola,Google,Acer,Asus,Lenovo,Dell,HP,MSI,LG,Sony,Philips,AOC,BenQ,ViewSonic,Toshiba,Microsoft,Logitech,Razer,HyperX,SteelSeries,Redragon,A4Tech,JBL,Bose,Sennheiser,Marshall,Beats,Anker,Baseus,Hoco,Artel,IKEA,Parker,Pilot,Stabilo,Faber-Castell,Thermos,Stanley,Tupperware'.split(',');
+// product lines printed on the item without the maker's name
+const LINE={NITRO:'Acer',PREDATOR:'Acer',ASPIRE:'Acer',OMEN:'HP',VICTUS:'HP',PAVILION:'HP',ROG:'Asus',TUF:'Asus',VIVOBOOK:'Asus',ZENBOOK:'Asus',IDEAPAD:'Lenovo',THINKPAD:'Lenovo',LEGION:'Lenovo',LOQ:'Lenovo',ALIENWARE:'Dell',INSPIRON:'Dell',MACBOOK:'Apple',IPHONE:'Apple',GALAXY:'Samsung'};
 const nz=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
 function near(a,b){if(a===b)return 1;if(b.length<6||Math.abs(a.length-b.length)>1)return 0;let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++e>1)return 0;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}return e+(a.length-i)+(b.length-j)<=1}
 // brand = a known name in the text; code = what follows "Model", or a token that looks like a product code
 function parse(text){const lines=text.split('\n').map(l=>l.trim()).filter(Boolean),tk=lines.map(l=>l.split(/[\s|:;,()]+/).map(nz).filter(Boolean));
  let brand='';for(const pass of[1,0]){for(const b of BR){const k=nz(b),n=b.split(/[ ]/).length;if(tk.some(t=>t.some((_,i)=>{const w=t.slice(i,i+n).join('');return pass?w===k:near(w,k)}))){brand=b;break}}if(brand)break}
+ if(!brand)for(const t of tk.flat())if(LINE[t]){brand=LINE[t];break}
  const bad=/\b(S\/?N|SERIAL|IMEI|MAC|EAN|UPC|BARCODE|FCC|IC ID|DATE|MFG|TEL|WWW|HTTP)\b|СЕРИЙН/i,ok=c=>c.length>=4&&c.length<=16&&/\d/.test(c)&&!/^\d{1,3}(V|A|W|HZ|MM|CM|ML|G|KG|GB|TB|MAH|MP|%)$/i.test(c)&&!/^\d+[-.\/]\d+(V|HZ|A)?$/i.test(c)&&!/^(EUR|UK|US|CM|USB|BR|CHN|CN|WIFI|IP|DDR|HDMI|TYPE)-?\d/i.test(c)&&!/^\d{8,}$/.test(c);
  let best='',top=0;for(const l of lines){if(bad.test(l))continue;
   const m=l.match(/(?:MODEL|MODELL?O?|МОДЕЛЬ|STYLE|ART(?:ICLE|ICUL)?|АРТИКУЛ|REF|P\/N)\s*(?:NO|NUMBER|CODE|NAME|№)?\s*[.:#]*\s*([A-Z0-9][A-Z0-9\-\/]{2,15})/i);
@@ -81,7 +84,7 @@ function parse(text){const lines=text.split('\n').map(l=>l.trim()).filter(Boolea
    cand.push([c,/^[A-Z]{2}\d{4}-\d{3}$|^\d{6}-\d{3}$|^SM-[A-Z]\d{3}/.test(c)?8:/^[A-Z]{1,2}\d{4,5}$/.test(c)?6:/[A-Z]/.test(c)&&/-/.test(c)?5:/[A-Z]/.test(c)?4:0])}
   for(const[c,s]of cand)if(s>top){top=s;best=c.toUpperCase()}}
  const flat=text.replace(/\s+/g,' ');let name='';
- for(const[b,x]of[['Apple',/\biPhone\s?(?:SE|Air|X[SR]?|\d{1,2}e?)(?:\s?(?:Pro\s?Max|Pro|Plus|Max|mini))?(?![\w])/i],['Apple',/\biPad(?:\s?(?:Pro|Air|mini))?(?:\s?\(?\d+(?:th|st|nd|rd)?[^A-Za-z]{0,2}(?:generation)?\)?)?/i],['Apple',/\bMacBook\s?(?:Air|Pro)?(?:\s?M\d(?:\s?(?:Pro|Max))?)?/i],['Samsung',/\bGalaxy\s?(?:Tab\s?)?(?:Z\s?(?:Flip|Fold)\s?\d*|Note\s?\d+|[ASMF]\d{1,2}e?)(?:\s?(?:Ultra|Plus|FE|\+))?(?:\s?5G)?/i],['Redmi',/\bRedmi\s?(?:Note\s?)?\d+[A-Z]?(?:\s?(?:Pro\+?|Plus))?(?:\s?5G)?/i],['Poco',/\bPOCO\s?[A-Z]\d+(?:\s?(?:Pro|GT))?(?:\s?5G)?/i]]){const m=flat.match(x);if(m){name=m[0].trim();brand=b;break}}
+ for(const[b,x]of[['Apple',/\biPhone\s?(?:SE|Air|X[SR]?|\d{1,2}e?)(?:\s?(?:Pro\s?Max|Pro|Plus|Max|mini))?(?![\w])/i],['Apple',/\biPad(?:\s?(?:Pro|Air|mini))?(?:\s?\(?\d+(?:th|st|nd|rd)?[^A-Za-z]{0,2}(?:generation)?\)?)?/i],['Apple',/\bMacBook\s?(?:Air|Pro)?(?:\s?M\d(?:\s?(?:Pro|Max))?)?/i],['Samsung',/\bGalaxy\s?(?:Tab\s?)?(?:Z\s?(?:Flip|Fold)\s?\d*|Note\s?\d+|[ASMF]\d{1,2}e?)(?:\s?(?:Ultra|Plus|FE|\+))?(?:\s?5G)?/i],['Vivo',/\bvivo\s?(?:[VYXTS]\d{1,3}[a-z]?|iQOO\s?\w+)(?:\s?(?:Pro\+?|Lite|Ultra|e))?(?:\s?5G)?(?![\w])/i],['Acer',/\b(?:Nitro\s?(?:V\s?)?\d{1,2}|Predator\s?(?:Helios|Triton)(?:\s?(?:Neo\s?)?\d{1,3})?|Aspire\s?\d{1,2})\b/i],['HP',/\b(?:Omen|Victus)\s?\d{2}\b/i],['Asus',/\b(?:TUF\s?Gaming\s?[AF]\d{2}|Vivobook\s?(?:Pro\s?)?\d{2}|Zenbook\s?\d{2})\b/i],['Lenovo',/\b(?:IdeaPad\s?(?:Slim\s?|Gaming\s?)?\d|Legion\s?(?:Pro\s?)?\d|LOQ\s?\d{2})\b/i],['Redmi',/\bRedmi\s?(?:Note\s?)?\d+[A-Z]?(?:\s?(?:Pro\+?|Plus))?(?:\s?5G)?/i],['Poco',/\bPOCO\s?[A-Z]\d+(?:\s?(?:Pro|GT))?(?:\s?5G)?/i]]){const m=flat.match(x);if(m){name=m[0].trim();brand=b;break}}
  return{brand,code:best,name}}
 Object.assign(I,{"backpack":["Backpack", "Рюкзак", "Ryukzak", "nylon, polyester or canvas", "нейлон, полиэстер или брезент", "neylon, poliester yoki brezent"],
 "ball":["Ball", "Мяч", "To‘p", "rubber, synthetic leather", "резина, искусственная кожа", "rezina, sun’iy charm"],
@@ -151,7 +154,7 @@ function canShare(){try{return!!(shot&&navigator.canShare&&navigator.canShare({f
 const UZ=['uzum.uz','olx.uz','asaxiy.uz','texnomart.uz','mediapark.uz','olcha.uz'];
 // a model code in the search text: at least 4 characters with a digit, such as CW2288-111 or G102
 const codeIn=s=>s.trim().split(/\s+/).filter(w=>/^[A-Z0-9][A-Z0-9\-]{3,}$/i.test(w)&&/\d/.test(w)&&(/[A-Z]/i.test(w)||/-/.test(w))).sort((a,b)=>b.length-a.length)[0];
-function links(){const u=UI[L],s=query.trim(),nm=(s.match(/\b(?:iPhone\s?(?:SE|Air|X[SR]?|\d{1,2}e?)|Galaxy\s?(?:Tab\s?)?(?:Z\s?(?:Flip|Fold)|Note\s?\d|[ASMF]\d)|Redmi\s?(?:Note\s?)?\d|POCO\s?[A-Z]\d|MacBook\s?(?:Air|Pro)).*$/i)||[])[0],c=nm||codeIn(s),E=encodeURIComponent,rest=nm?s.slice(0,s.length-nm.length).trim():c?s.split(/\s+/).filter(w=>w!==c).join(' '):'',g='https://www.google.com/search?q=',x=c?(rest+' "'+c+'"').trim():'';
+function links(){const u=UI[L],s=query.trim(),nm=(s.match(/\b(?:iPhone\s?(?:SE|Air|X[SR]?|\d{1,2}e?)|Galaxy\s?(?:Tab\s?)?(?:Z\s?(?:Flip|Fold)|Note\s?\d|[ASMF]\d)|Redmi\s?(?:Note\s?)?\d|POCO\s?[A-Z]\d|vivo\s?[VYXTS]\d|Nitro\s?(?:V\s?)?\d|Predator|Aspire\s?\d|Omen\s?\d|Victus\s?\d|TUF\s?Gaming|Vivobook|Zenbook|IdeaPad|Legion|LOQ\s?\d|MacBook\s?(?:Air|Pro)).*$/i)||[])[0],c=nm||codeIn(s),E=encodeURIComponent,rest=nm?s.slice(0,s.length-nm.length).trim():c?s.split(/\s+/).filter(w=>w!==c).join(' '):'',g='https://www.google.com/search?q=',x=c?(rest+' "'+c+'"').trim():'';
  const a=!s?[]:c?[[u.has,g+E(x+' ('+UZ.map(d=>'site:'+d).join(' OR ')+')')],[u.hasw,'https://www.google.com/search?tbm=shop&q='+E(x)]]
   :[['Uzum','https://uzum.uz/ru/search?query='+E(s)],['OLX','https://www.olx.uz/list/q-'+E(s)+'/'],['AliExpress','https://www.aliexpress.com/wholesale?SearchText='+E(s)],['Google','https://www.google.com/search?tbm=shop&q='+E(s)]];
  $('shops').innerHTML=a.map(([t,l],i)=>`<a${c?` class="w${i?'':' m'}"`:''} href="${l}" target="_blank" rel="noopener">${t}</a>`).join('')+(s?`<p class="mut" style="margin:6px 0 0">${c?u.hasn:u.nocode}</p>`:'')}
@@ -160,13 +163,13 @@ async function readText(c){if(!window.Tesseract)await new Promise((y,n)=>{const 
  ocr=ocr||Tesseract.createWorker('eng');const w=await ocr;let all='';for(const m of['11','6']){await w.setParameters({tessedit_pageseg_mode:m});all+='\n'+(await w.recognize(c)).data.text}return all}
 // brand names written on the item itself: only exact words of 4+ letters, because photos are full of false letters
 async function lookForName(){const mine=shot,q0=query;try{const t=await readText($('pic'));if(mine!==shot||ex||query!==q0)return;
- const w=t.split('\n').map(l=>l.split(/[^A-Za-z0-9&']+/).map(nz).filter(Boolean)),b=BR.find(b=>nz(b).length>=4&&!['MANGO','GOOGLE','HONOR','PILOT','VIVO','BEATS','PARKER','STANLEY','GUESS','JORDAN'].includes(nz(b))&&w.some(l=>l.some((_,i)=>l.slice(i,i+b.split(' ').length).join('')===nz(b))));
+ const w=t.split('\n').map(l=>l.split(/[^A-Za-z0-9&']+/).map(nz).filter(Boolean)),b=BR.find(b=>nz(b).length>=4&&!['MANGO','GOOGLE','HONOR','PILOT','VIVO','BEATS','PARKER','STANLEY','GUESS','JORDAN'].includes(nz(b))&&w.some(l=>l.some((_,i)=>l.slice(i,i+b.split(' ').length).join('')===nz(b))))||(last[0][1]==='smartphone'&&w.flat().includes('VIVO')?'Vivo':['laptop','smartphone','tablet'].includes(last[0][1])?LINE[w.flat().find(t=>LINE[t]&&t.length>3)]:'');
  if(b){seen=b;brand=b;query='';show()}}catch(e){console.warn(e);ocr=null}}
 async function label(file){if(!file)return;ex='read';exact();const mine=shot;let im;try{im=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(_){ex=null;$('ex').innerHTML='';say('bad');return}
  try{const c=document.createElement('canvas'),z=Math.min(3,2000/Math.max(im.width,im.height));c.width=im.width*z;c.height=im.height*z;const g=c.getContext('2d');g.filter='grayscale(1) contrast(1.3)';g.drawImage(im,0,0,c.width,c.height);
   const all=await readText(c);
   if(mine!==shot)return;window.__ocr=all;ex=parse(all);const it=last&&last[0][0]>=.45?I[last[0][1]][LI[L]].replace(/ \(.*/,''):'';
-  query=ex.name?(/^(iPhone|iPad|MacBook|Redmi|POCO)/i.test(ex.name)?'':ex.brand+' ')+ex.name:[ex.brand||brand,ex.code.replace(/\/.*/,'')||it].filter(Boolean).join(' ')}
+  query=ex.name&&!(ex.code&&/^(Acer|HP|Asus|Lenovo)$/.test(ex.brand))?(/^(iPhone|iPad|MacBook|Redmi|POCO|vivo)/i.test(ex.name)?'':ex.brand+' ')+ex.name:[ex.brand||brand,ex.code.replace(/\/.*/,'')||it].filter(Boolean).join(' ')}
  catch(e){console.error(e);ocr=null;ex='err'}
  if(mine===shot){$('q').value=query;links();exact()}}
 for(const i of['f1','f2'])$(i).onchange=e=>{run(e.target.files[0]);e.target.value=''};
