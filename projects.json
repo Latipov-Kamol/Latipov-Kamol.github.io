@@ -110,13 +110,14 @@
   {
     "kind": "COMPUTER VISION",
     "title": "Item Scanner",
-    "text": "Take a phone photo and the model names the item: 20 categories, from sneakers to laptops. I made it after my Fashion-MNIST model mistook sneakers for a bag on real photos. This one is a MobileNetV3 pretrained on ImageNet and fine-tuned on about 8,200 photos. The first version did poorly on clothes lying flat (55%), so I added such photos and trained again (95%). It runs in the browser, so the photo never leaves the phone. It still confuses coats with suits.",
-    "stat": "Test accuracy: **90.0%** · Top 3: **98.3%**",
+    "text": "Take a phone photo and the model names the item: 50 categories, from sneakers to bicycles. I made it after my Fashion-MNIST model mistook sneakers for a bag on real photos. This one is a MobileNetV3 pretrained on ImageNet and fine-tuned on about 20,000 photos. It runs in the browser, so your photo stays on the phone. To find the exact product, the page reads the label with Tesseract OCR and searches shops for that model code. It still confuses coats with jackets, and its brand guess for phones is only a hint.",
+    "stat": "50 items, test accuracy: **86.7%** · Top 3: **97.1%**",
     "tags": [
       "PyTorch",
       "Transfer learning",
       "MobileNetV3",
-      "ONNX"
+      "ONNX",
+      "OCR"
     ],
     "code": "https://github.com/Latipov-Kamol/Latipov-Kamol.github.io/blob/main/scanner_train.ipynb",
     "demo": "scan.html",
@@ -124,14 +125,14 @@
       "ru": {
         "kind": "КОМПЬЮТЕРНОЕ ЗРЕНИЕ",
         "title": "Сканер вещей",
-        "text": "Сфотографируйте предмет, и модель назовёт его: 20 категорий, от кроссовок до ноутбуков. Я сделал его после того, как моя модель на Fashion-MNIST приняла кроссовки на настоящем фото за сумку. Здесь MobileNetV3, предобученная на ImageNet и дообученная примерно на 8 200 фото. Первая версия плохо узнавала одежду, снятую отдельно от человека (55%), поэтому я добавил такие фото и обучил её ещё раз (95%). Она работает в браузере, поэтому фото не покидает телефон. Пальто и костюмы она пока путает.",
-        "stat": "Точность на тесте: **90.0%** · Топ-3: **98.3%**"
+        "text": "Сфотографируйте предмет, и модель назовёт его: 50 категорий, от кроссовок до велосипеда. Я сделал его после того, как моя модель на Fashion-MNIST приняла кроссовки на настоящем фото за сумку. Здесь MobileNetV3, предобученная на ImageNet и дообученная примерно на 20 000 фото. Она работает в браузере, поэтому фото остаётся на телефоне. Чтобы найти точный товар, страница читает этикетку с помощью Tesseract OCR и ищет в магазинах этот код модели. Пальто и куртки она пока путает, а бренд телефона угадывает лишь примерно.",
+        "stat": "50 предметов, точность на тесте: **86.7%** · Топ-3: **97.1%**"
       },
       "uz": {
         "kind": "KOMPYUTER KO‘RISHI",
         "title": "Buyumlar skaneri",
-        "text": "Buyumni suratga oling, model uning nomini aytadi: krossovkadan noutbukkacha 20 ta toifa. Uni Fashion-MNIST modelim haqiqiy suratdagi krossovkani sumka deb topganidan keyin yaratdim. Bu ImageNet’da oldindan o‘qitilgan va 8 200 ga yaqin suratda qo‘shimcha o‘qitilgan MobileNetV3. Birinchi versiya alohida suratga olingan kiyimlarni yomon tanidi (55%), shuning uchun shunday suratlar qo‘shib, uni qayta o‘qitdim (95%). U brauzerda ishlaydi, shuning uchun surat telefondan chiqmaydi. Palto va kostyumni hali adashtiradi.",
-        "stat": "Test aniqligi: **90.0%** · Top-3: **98.3%**"
+        "text": "Buyumni suratga oling, model uning nomini aytadi: krossovkadan velosipedgacha 50 ta toifa. Uni Fashion-MNIST modelim haqiqiy suratdagi krossovkani sumka deb topganidan keyin yaratdim. Bu ImageNet’da oldindan o‘qitilgan va 20 000 ga yaqin suratda qo‘shimcha o‘qitilgan MobileNetV3. U brauzerda ishlaydi, shuning uchun surat telefonda qoladi. Aniq mahsulotni topish uchun sahifa yorliqni Tesseract OCR yordamida o‘qiydi va do‘konlardan shu model kodini qidiradi. Palto va kurtkani hali adashtiradi, telefon brendini esa faqat taxmin qiladi.",
+        "stat": "50 ta buyum, test aniqligi: **86.7%** · Top-3: **97.1%**"
       }
     }
   },

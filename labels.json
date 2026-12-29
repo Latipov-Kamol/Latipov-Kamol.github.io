@@ -1,25 +1,56 @@
 {
  "classes": [
+  "backpack",
+  "ball",
+  "belt",
+  "bicycle",
+  "book",
   "boots",
   "bottle",
+  "camera",
   "chair",
   "coat",
   "dress",
+  "fork",
+  "glasses",
+  "gloves",
+  "handbag",
   "hat",
   "headphones",
+  "high heels",
+  "jacket",
   "jeans",
+  "keyboard",
   "lamp",
   "laptop",
   "monitor",
   "mouse",
+  "mug",
   "pen",
+  "plate",
+  "printer",
+  "remote",
+  "sandals",
   "scarf",
   "shirt",
+  "shorts",
   "skirt",
   "smartphone",
   "sneakers",
+  "socks",
+  "spoon",
   "suit",
-  "t-shirt"
+  "suitcase",
+  "sunglasses",
+  "t-shirt",
+  "table",
+  "tablet",
+  "tie",
+  "tv",
+  "umbrella",
+  "wall clock",
+  "watch",
+  "other"
  ],
  "size": 224,
  "mean": [
@@ -37,64 +68,173 @@
   116,
   104
  ],
- "test_top1": 0.8995535714285714,
- "test_top3": 0.9828869047619048,
- "test_photos": 1344,
- "flat_before": 0.5482456140350878,
- "flat_top1": 0.9517543859649122,
- "flat_top3": 0.9868421052631579,
- "flat_photos": 228,
- "train_photos": 6283,
+ "test_top1": 0.8665678280207562,
+ "test_top3": 0.9708425994563874,
+ "test_photos": 4047,
+ "flat_top1": 0.9457364341085271,
+ "flat_top3": 0.9922480620155039,
+ "flat_photos": 258,
+ "train_photos": 20450,
+ "brands": [
+  {
+   "brand": "smartphone|Apple",
+   "index": 0,
+   "threshold": 0.85,
+   "auc": 0.817,
+   "precision": 0.778,
+   "recall": 0.359,
+   "test_yes": 39,
+   "test_no": 72
+  },
+  {
+   "brand": "smartphone|Samsung",
+   "index": 1,
+   "threshold": 0.8,
+   "auc": 0.897,
+   "precision": 0.857,
+   "recall": 0.286,
+   "test_yes": 21,
+   "test_no": 115
+  },
+  {
+   "brand": "tablet|Apple",
+   "index": 2,
+   "threshold": 0.6,
+   "auc": 0.775,
+   "precision": 0.682,
+   "recall": 0.652,
+   "test_yes": 23,
+   "test_no": 24
+  }
+ ],
  "confused": [
   [
-   15,
-   "coat",
-   "suit"
+   21,
+   "sandals",
+   "high heels"
   ],
   [
-   7,
+   14,
+   "tv",
+   "monitor"
+  ],
+  [
+   14,
+   "jacket",
+   "coat"
+  ],
+  [
+   13,
    "monitor",
-   "laptop"
+   "tv"
   ],
   [
-   6,
-   "shirt",
-   "t-shirt"
+   12,
+   "high heels",
+   "sandals"
   ],
   [
-   6,
-   "shirt",
-   "suit"
+   11,
+   "coat",
+   "jacket"
   ],
   [
-   6,
-   "dress",
-   "t-shirt"
+   10,
+   "shorts",
+   "skirt"
   ],
   [
-   6,
-   "boots",
-   "sneakers"
+   9,
+   "sunglasses",
+   "glasses"
   ],
   [
-   5,
-   "t-shirt",
+   9,
+   "smartphone",
+   "tablet"
+  ],
+  [
+   9,
+   "glasses",
+   "sunglasses"
+  ],
+  [
+   8,
+   "skirt",
    "dress"
   ],
   [
-   5,
+   8,
+   "jeans",
+   "shorts"
+  ],
+  [
+   7,
    "suit",
    "coat"
   ],
   [
-   3,
-   "t-shirt",
+   7,
+   "coat",
    "suit"
   ],
   [
-   3,
-   "skirt",
-   "dress"
+   6,
+   "spoon",
+   "fork"
   ]
- ]
+ ],
+ "f1": {
+  "backpack": 0.87,
+  "ball": 0.99,
+  "belt": 0.85,
+  "bicycle": 0.96,
+  "book": 0.89,
+  "boots": 0.8,
+  "bottle": 0.94,
+  "camera": 0.92,
+  "chair": 0.81,
+  "coat": 0.63,
+  "dress": 0.81,
+  "fork": 0.92,
+  "glasses": 0.87,
+  "gloves": 0.88,
+  "handbag": 0.83,
+  "hat": 0.94,
+  "headphones": 0.92,
+  "high heels": 0.66,
+  "jacket": 0.68,
+  "jeans": 0.78,
+  "keyboard": 0.95,
+  "lamp": 0.92,
+  "laptop": 0.86,
+  "monitor": 0.77,
+  "mouse": 0.95,
+  "mug": 0.97,
+  "pen": 0.95,
+  "plate": 0.92,
+  "printer": 0.88,
+  "remote": 0.97,
+  "sandals": 0.73,
+  "scarf": 0.89,
+  "shirt": 0.8,
+  "shorts": 0.82,
+  "skirt": 0.82,
+  "smartphone": 0.95,
+  "sneakers": 0.83,
+  "socks": 0.91,
+  "spoon": 0.89,
+  "suit": 0.81,
+  "suitcase": 0.86,
+  "sunglasses": 0.87,
+  "t-shirt": 0.61,
+  "table": 0.84,
+  "tablet": 0.86,
+  "tie": 0.93,
+  "tv": 0.76,
+  "umbrella": 0.97,
+  "wall clock": 0.98,
+  "watch": 0.96,
+  "other": 0.9
+ }
 }
